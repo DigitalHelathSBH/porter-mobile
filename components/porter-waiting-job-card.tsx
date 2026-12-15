@@ -19,9 +19,10 @@ type Props = {
   onFinish?: () => void;
   detailHref?: string;
   readOnly?: boolean;
+  finishedPeriod?: string;
 };
 
-export default function PorterWaitingJobCard({ job, index, busy, disabled, error, onAccept, hideAccept = false, active = false, onCancel, onFinish, detailHref, readOnly = false }: Props) {
+export default function PorterWaitingJobCard({ job, index, busy, disabled, error, onAccept, hideAccept = false, active = false, onCancel, onFinish, detailHref, readOnly = false, finishedPeriod }: Props) {
   const urgency = String(job.fastTrack ?? "0").trim();
   const urgencyLabel = urgency === "2" ? "FastTrack" : urgency === "1" ? "ด่วน" : "ปกติ";
   const urgencyClass = urgency === "2" ? styles.fast : urgency === "1" ? styles.urgent : styles.normal;
@@ -52,6 +53,7 @@ export default function PorterWaitingJobCard({ job, index, busy, disabled, error
         </span>
         {active && job.isHeadJob && <span className={styles.headJob}>งานจากหัวหน้าเวรค่ะ</span>}
         {active && <span className={styles.inProgress}>กำลังดำเนินการ</span>}
+        {finishedPeriod && <span className={styles.completed}>เสร็จสิ้น</span>}
         </div>
       </header>
 
@@ -77,6 +79,10 @@ export default function PorterWaitingJobCard({ job, index, busy, disabled, error
         <p>{notes}</p>
       </div>}
       {error && <p className={styles.error} role="alert">{error}</p>}
+      {finishedPeriod && <div className={styles.finishedPeriod}>
+        <span>เวลาเริ่มทำกิจกรรม - เวลาเสร็จสิ้น</span>
+        <strong>{finishedPeriod}</strong>
+      </div>}
       {!readOnly && (active ? <div className={styles.actions}>
         {!job.isHeadJob && <button type="button" className={styles.cancel} onClick={onCancel} disabled={disabled}>ยกเลิกงาน</button>}
         <button type="button" className={styles.accept} onClick={onFinish} disabled={disabled}>

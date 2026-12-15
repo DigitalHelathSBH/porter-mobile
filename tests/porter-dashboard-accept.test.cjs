@@ -96,6 +96,12 @@ test('card shows all details with no navigation link and a real accept button', 
   }
   assert.ok(active.includes('inProgress'));
   assert.ok(active.indexOf('กำลังดำเนินการ') < active.indexOf('badges'));
+  const finished = renderToStaticMarkup(React.createElement(Card, {
+    job, index: 0, readOnly: true, finishedPeriod: '15 ธันวาคม 2569 15:00 - 15:29', onAccept() {},
+  }));
+  assert.ok(finished.includes('เสร็จสิ้น'));
+  assert.ok(finished.includes('15 ธันวาคม 2569 15:00 - 15:29'));
+  assert.ok(!finished.includes('<button'));
 });
 
 test('accept sends the correct job once and stays on dashboard with active controls', async () => {

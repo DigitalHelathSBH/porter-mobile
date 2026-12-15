@@ -15,6 +15,10 @@
 .statusColumn { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
 .inProgress { padding: 4px 8px; border: 1px solid #d9c1f3; border-radius: 99px; background: #f5ecff; color: #793bb2; font-size: 10px; font-weight: 700; }
 .headJob { padding: 4px 8px; border: 1px solid #f1cd95; border-radius: 99px; background: #fff0d9; color: #a35c11; font-size: 10px; font-weight: 700; }
+.completed { padding: 4px 8px; border: 1px solid #b5e5cb; border-radius: 99px; background: #edfaf2; color: #23885a; font-size: 10px; font-weight: 700; }
+.finishedPeriod { display: grid; gap: 5px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #dce7f0; line-height: 1.6; }
+.finishedPeriod span { color: #7b8ea1; font-size: 10px; }
+.finishedPeriod strong { font-size: 12px; }
 .normal { color: #60758b; border-color: #bdcddd; background: #f8fbff; }
 .urgent { color: #936000; border-color: #efc45b; background: #fff9e9; }
 .fast { color: #d93434; border-color: #f5b0b0; background: #fff5f5; }
